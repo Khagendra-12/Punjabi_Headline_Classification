@@ -1,0 +1,11 @@
+label,predicted,count
+World,National,11
+Crime,National,11
+Crime,World,9
+Education,Literature,6
+Religious,Education,5
+National,Crime,5
+World,Education,5
+Education,National,5
+Literature,National,4
+Literature,Religious,4

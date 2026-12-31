@@ -4,19 +4,16 @@ A Punjabi (Gurmukhi) news-headline classification project. The pipeline combines
 
 ## Project workflow
 
-The experiments were run in two passes:
-
-1. **Initial dataset pass:** clean and prepare the original labelled dataset, run exploratory data analysis (EDA), generate train/validation/test splits, build text features, and train/evaluate the ML and DNN models.
-2. **External-data pass:** scrape additional Punjabi news headlines, manually annotate the scraped headlines, then rerun preprocessing/EDA, feature generation, model experiments, regularization, and evaluation. The annotated scraped headlines are used as an external test set, separate from the original held-out test split.
-
-The run log supplied with this project records the experiment outputs. The results below are taken from that log.
+Models are trained and tested on the L3Cube-IndicNews Punjabi headlines. A second, external test set of headlines scraped from ABP Sanjha and Punjabi Tribune (labels reviewed by hand) checks how well the models carry over to other sources. Run all commands from the project root unless a step says otherwise.
 
 ## Pipeline
 
 ### 1. Prepare the original labelled dataset
 
 ```bash
-python dataset/clean_dataset.py
+cd dataset
+python clean_dataset.py
+cd ..
 ```
 
 Downloads and combines the Punjabi SHC Train, Valid, and Test CSV files from the L3Cube-IndicNews GitHub repository. It removes blank headlines, conflicting labels and duplicates, then retains nine classes:
@@ -36,12 +33,14 @@ Writes `punjabi_headlines_clean.csv`, `punjabi_headlines_clean.xlsx`, and `clean
 ### 2. Scrape additional headlines
 
 ```bash
-python dataset/scrape_headlines.py
+cd dataset
+python scrape_headlines.py
+cd ..
 ```
 
 Scrapes section headlines from Punjabi news websites configured in the script. It checks `robots.txt`, applies a request delay, filters for Punjabi-script headlines, and avoids headlines already present in the existing dataset and scrape workbook.
 
-The scraper writes/updates `scraped_headlines.csv` and `scraped_headlines.xlsx` in the **current working directory**. For the preprocessing step below, place the annotated workbook at `dataset/scraped_headlines.xlsx`.
+The scraper writes/updates `scraped_headlines.csv` and `scraped_headlines.xlsx` in `dataset/`.
 
 ### 3. Manually annotate the scraped headlines
 
@@ -214,3 +213,10 @@ Run commands from the project root so the relative dataset, data, models, figure
 - The internal test set and external test set serve different purposes. The external set contains scraped headlines from other news sources and is useful for examining source/domain shift.
 - The reported values are from the supplied run log and may differ if the data, scrape contents, random state, dependency versions or experiment settings change.
 - Scraping behaviour depends on the current structure and access rules of the target websites. The script checks `robots.txt`, but users should still review each site's terms and policies before running it.
+
+## Submission contents
+
+- `dataset/raw/`: original source files and source information
+- `notebooks/`: preprocessing, ML and DNN notebooks
+- `optimizers.py`: optimization module
+- `results/`, `figures/`: tables, graphs and analysis

@@ -23,9 +23,7 @@ models/*.model
 models/*.vocab
 models/sp_train.txt
 
-results/
 
-figures/
 
 *.log
 *.tmp

@@ -1,0 +1,11 @@
+label,predicted,count
+National,Crime,37
+World,Crime,32
+Lifestyle,Crime,27
+National,Health,21
+Education,Health,18
+World,National,17
+Sports,Crime,15
+Lifestyle,Literature,15
+Sports,Health,13
+Literature,Crime,13
