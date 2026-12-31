@@ -1,0 +1,10 @@
+pandas 
+openpyxl
+requests beautifulsoup4 pandas
+scikit-learn
+matplotlib
+plotly
+numpy
+scipy
+scikit-learn
+sentencepiece
